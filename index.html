@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhyas Coaching Center - Your Path to Success</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        .logo-font { 
+            font-weight: 800; 
+            letter-spacing: -1px; 
+            animation: logo-glow 4s ease-in-out infinite alternate;
+        }
+        @keyframes logo-glow {
+            from { text-shadow: 0 0 2px #fff, 0 0 4px #0ea5e9, 0 0 6px #0ea5e9; }
+            to { text-shadow: 0 0 4px #fff, 0 0 8px #0ea5e9, 0 0 12px #0ea5e9; }
+        }
+
+        .nav-link-desktop { position: relative; padding-bottom: 8px; }
+        .nav-link-desktop::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2.5px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0ea5e9;
+            transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .nav-link-desktop:hover::after { width: 100%; }
+
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-shape {
+            position: absolute;
+            border-radius: 9999px;
+            background: linear-gradient(45deg, rgba(2, 132, 199, 0.4), rgba(14, 165, 233, 0.2));
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+        
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .flipper-card { perspective: 1000px; }
+        .flipper-content { position: relative; width: 100%; height: 100%; transition: transform 0.7s; transform-style: preserve-3d; }
+        .flipper-card:hover .flipper-content { transform: rotateY(180deg); }
+        .flipper-front, .flipper-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 0.75rem; }
+        .flipper-back { transform: rotateY(180deg); }
+
+        @keyframes wave-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animated-shape {
+            animation: wave-pulse 8s ease-in-out infinite;
+        }
+
+        .animated-shape-delay {
+            animation-delay: -4s;
+        }
+
+        .animated-image {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <header id="header" class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-md sticky top-0 z-50 transition-colors duration-300">
+        <nav class="container mx-auto px-4 lg:px-6 py-3">
+            <div class="flex justify-between items-center">
+                <a href="#home" class="nav-link text-2xl lg:text-3xl logo-font text-sky-600 dark:text-sky-400">Abhyas</a>
+                <div class="hidden lg:flex items-center space-x-8 text-base font-medium">
+                    <a href="#home" class="nav-link nav-link-desktop" data-translate="nav.home">Home</a>
+                    <a href="#courses" class="nav-link nav-link-desktop" data-translate="nav.courses">Courses</a>
+                    <a href="#toppers" class="nav-link nav-link-desktop" data-translate="nav.toppers">Wall of Fame</a>
+                    <a href="#gallery" class="nav-link nav-link-desktop" data-translate="nav.gallery">Gallery</a>
+                    <a href="#contact" class="nav-link nav-link-desktop" data-translate="nav.contact">Contact</a>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button id="loginBtn" class="bg-sky-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-sky-700 transition-all duration-300 shadow-lg shadow-sky-500/30 hover:shadow-sky-500/50" data-translate="loginBtn">Login</button>
+                    <button id="darkModeToggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                        <span id="sunIcon">☀️</span> <span id="moonIcon" class="hidden">🌙</span>
+                    </button>
+                    <button id="mobileMenuBtn" class="lg:hidden p-2">☰</button>
+                </div>
+            </div>
+            <div id="mobileMenu" class="hidden lg:hidden mt-4 space-y-2"></div>
+        </nav>
+    </header>
+
+    <main>
+        <div id="home" class="page-section">
+            <section class="hero-section py-20 lg:py-28">
+                <div class="hero-shape w-96 h-96 -top-20 -left-20"></div>
+                <div class="hero-shape w-96 h-96 -bottom-20 -right-20"></div>
+                <div class="container mx-auto px-4 relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="text-center md:text-left">
+                            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 text-slate-800 dark:text-white" data-translate="hero.title"></h1>
+                            <p class="text-lg md:text-xl mb-10 max-w-xl mx-auto md:mx-0 text-slate-600 dark:text-slate-300" data-translate="hero.subtitle"></p>
+                            <a href="#courses" class="nav-link bg-sky-600 text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-sky-700 transition-transform transform hover:scale-105 duration-300" data-translate="hero.button"></a>
+                        </div>
+                        <div class="relative h-80 md:h-96 flex items-center justify-center">
+                            <div class="absolute w-full h-full bg-yellow-300 rounded-full opacity-20 dark:opacity-10 animated-shape" style="clip-path: circle(50% at 50% 50%);"></div>
+                            <div class="absolute w-3/4 h-3/4 bg-sky-400 rounded-full opacity-20 dark:opacity-10 animated-shape animated-shape-delay" style="clip-path: ellipse(40% 50% at 70% 30%);"></div>
+                            <img src="abhay_bhaiya.jpeg" alt="Abhyas Coaching Student" class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full shadow-2xl animated-image" style="clip-path: circle(50% at 50% 50%);">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <section id="courses" class="page-section py-16 lg:py-24 bg-white dark:bg-gray-800/50"></section>
+        <section id="toppers" class="page-section py-16 lg:py-24"></section>
+        <section id="gallery" class="page-section py-16 lg:py-24 bg-white dark:bg-slate-800/50"></section>
+        <section id="contact" class="page-section py-16 lg:py-24"></section>
+    </main>
+    
+    <footer class="bg-slate-900 dark:bg-black text-gray-400 pt-16 pb-8"></footer>
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-[100] hidden"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const translations = {
+                en: {
+                    'nav.home': 'Home', 'nav.courses': 'Courses', 'nav.toppers': 'Wall of Fame', 'nav.gallery': 'Gallery', 'nav.contact': 'Contact',
+                    'loginBtn': 'Login',
+                    'hero.title': 'Where Potential Meets Excellence.', 'hero.subtitle': 'We are dedicated to shaping the future of our students through expert guidance and a passion for teaching.', 'hero.button': 'Explore Courses',
+                },
+            };
+            
+            const content = {
+                courses: [
+                    { title: 'History', description: 'Explore the past to understand the present.' },
+                    { title: 'Political Science', description: 'Understand the dynamics of governance and constitutions.' },
+                    { title: 'Geography', description: 'Discover the world\'s physical features and climate.' },
+                    { title: 'Sociology', description: 'Analyze social behavior, structures, and issues.' },
+                    { title: 'Literature (Hindi & English)', description: 'Dive into the world of prose and poetry.' },
+                    { title: 'D.El.Ed. Entrance', description: 'Targeted curriculum for the entrance exam.' }
+                ],
+                toppers: [
+                    { name: 'Aanchal Kumari', score: '421', img: 'Screenshot from 2025-09-19 23-51-38.png', testimonial: 'The teachers at Abhyas didn\'t just teach the syllabus; they taught me how to learn.' },
+                    { name: 'Nikita Kumari', score: '403', img: 'Nikita.jpeg', testimonial: 'Personalized attention made all the difference for me.' },
+                    { name: 'Jyoti Kumari', score: '373', img: 'jyoti.jpeg', testimonial: 'The friendly environment here motivated me to do my best.' },
+                    { name: 'Khushi Kumari', score: '383', img: 'khushi.jpeg', testimonial: 'Consistent tests helped me track my progress.' }
+                ],
+                gallery: [
+                    { title: 'Modern Classroom', category: 'campus', img: 'Classroom', description: 'Our classrooms are equipped with modern teaching aids to provide an interactive learning experience.' },
+                    { title: 'Collaborative Study', category: 'life', img: 'Study+Group', description: 'We encourage peer learning and collaborative problem-solving in guided study groups.' },
+                    { title: 'Celebrating Success', category: 'achievements', img: 'Award+Ceremony', description: 'Recognizing and celebrating the hard work and achievements of our brilliant students.' },
+                    { title: 'Resourceful Library', category: 'campus', img: 'Library', description: 'A quiet and resourceful space for students to dive deeper into their subjects.' },
+                    { title: 'Personal Interaction', category: 'life', img: 'Interaction', description: 'One-on-one interactions with faculty ensure every student gets the attention they deserve.' },
+                    { title: 'Our Brightest Stars', category: 'achievements', img: 'Toppers', description: 'A legacy of excellence. Our toppers continue to make us proud year after year.' },
+                ]
+            };
+            
+            const renderContent = () => {
+                document.getElementById('courses').innerHTML = `<div class="container mx-auto px-4"><div class="text-center mb-12 reveal"><h2 class="text-3xl lg:text-4xl font-bold text-sky-600 dark:text-sky-400">Our Premier Courses</h2></div><div class="grid grid-cols-1 md:grid-cols-3 gap-8">${content.courses.map(c => `<div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl shadow-lg hover:shadow-sky-200/50 dark:hover:shadow-sky-800/50 hover:-translate-y-2 transition-all duration-300 reveal"><h3 class="text-xl font-bold mb-3 text-sky-700 dark:text-sky-300">${c.title}</h3><p class="text-gray-600 dark:text-gray-400">${c.description}</p></div>`).join('')}</div></div>`;
+                document.getElementById('toppers').innerHTML = `<div class="container mx-auto px-4"><div class="text-center mb-12 reveal"><h2 class="text-3xl lg:text-4xl font-bold text-sky-600 dark:text-sky-400">Wall of Fame</h2><p class="mt-2 text-lg text-gray-600 dark:text-gray-400">Celebrating our star achievers.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">${
+                    content.toppers.map(t => {
+                        // Aanchal aur Jyoti ke liye object-position: top;
+                        const isTopCrop = t.img === 'Screenshot from 2025-09-19 23-51-38.png' || t.img.toLowerCase() === 'jyoti.jpeg';
+                        return `<div class="flipper-card h-80 reveal"><div class="flipper-content"><div class="flipper-front bg-white dark:bg-gray-800 shadow-lg p-6 flex flex-col items-center justify-center text-center"><img class="w-32 h-32 mx-auto rounded-full shadow-lg border-4 border-sky-200 dark:border-sky-700 object-cover"${isTopCrop ? ' style="object-position: top;"' : ''} src="${t.img}" alt="${t.name}"><h4 class="mt-4 text-xl font-semibold">${t.name}</h4><p class="text-sky-500 font-bold text-lg">Score: ${t.score}</p></div><div class="flipper-back bg-sky-600 text-white shadow-lg p-6 flex flex-col items-center justify-center text-center"><p class="italic">"${t.testimonial}"</p><p class="font-bold mt-4">- ${t.name}</p></div></div></div>`;
+                    }).join('')
+                }</div></div>`;
+                document.getElementById('gallery').innerHTML = `<div class="container mx-auto px-4"><div class="text-center mb-12 reveal"><h2 class="text-3xl lg:text-4xl font-bold text-sky-600 dark:text-sky-400">Life at Abhyas</h2></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">${content.gallery.map(g => `<div class="flipper-card h-80 reveal"><div class="flipper-content"><div class="flipper-front bg-cover bg-center shadow-lg" style="background-image: url('https://placehold.co/600x400/0284c7/FFFFFF?text=${g.img}')"><div class="w-full h-full bg-black/30 p-4 flex flex-col justify-end"><h3 class="text-white text-xl font-bold">${g.title}</h3></div></div><div class="flipper-back bg-white dark:bg-gray-800 shadow-lg p-6 flex flex-col justify-center"><h4 class="font-bold text-lg text-sky-600 dark:text-sky-400">${g.title}</h4><p class="mt-2 text-gray-600 dark:text-gray-300 text-sm">${g.description}</p></div></div></div>`).join('')}</div></div>`;
+                document.getElementById('contact').innerHTML = `<div class="container mx-auto px-4"><div class="text-center mb-12 reveal"><h2 class="text-3xl lg:text-4xl font-bold text-sky-600 dark:text-sky-400">Get In Touch</h2><p class="mt-2 text-lg text-gray-600 dark:text-gray-400">We're here to help you succeed. Reach out to us!</p></div><div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 bg-white dark:bg-gray-800/50 p-8 rounded-2xl shadow-2xl reveal"><div class="text-gray-700 dark:text-gray-300"> <h3 class="text-2xl font-bold mb-4">Contact Information</h3><p class="mb-2"><strong>Teacher:</strong> Abhay Das</p><p class="mb-2"><strong>Address:</strong> New colony (Prem Gali) near club field</p><p class="mb-4"><strong>Mobile:</strong> +91-9934847738</p><h4 class="text-xl font-bold mt-6 mb-2">Business Hours</h4><p>Mon - Sat: 6:00 AM - 6:00 PM</p><p>Sun: Closed</p></div><div><form><div class="mb-4"><label for="name" class="block mb-1 font-medium">Name</label><input type="text" id="name" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 focus:ring-2 focus:ring-sky-500 focus:border-transparent outline-none transition"></div><div class="mb-4"><label for="contact-email" class="block mb-1 font-medium">Email</label><input type="email" id="contact-email" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 focus:ring-2 focus:ring-sky-500 focus:border-transparent outline-none transition"></div><div class="mb-4"><label for="message" class="block mb-1 font-medium">Message</label><textarea id="message" rows="4" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 focus:ring-2 focus:ring-sky-500 focus:border-transparent outline-none transition"></textarea></div><button type="submit" class="w-full bg-sky-600 text-white py-2.5 rounded-lg font-semibold hover:bg-sky-700 transition-colors">Send Message</button></form></div></div></div>`;
+                document.querySelector('footer').innerHTML = `<div class="container mx-auto px-4"><div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-center md:text-left"><div><h3 class="text-xl logo-font text-white mb-2">Abhyas</h3><p class="text-sm">Nurturing talent and fostering a love for learning.</p></div><div><h4 class="font-bold text-white mb-3">Quick Links</h4><ul class="space-y-2 text-sm">${[...document.querySelectorAll('.nav-link-desktop')].map(l=>`<li><a href="${l.href}" class="nav-link hover:text-white">${l.innerText}</a></li>`).join('')}</ul></div><div><h4 class="font-bold text-white mb-3">Contact Us</h4><ul class="space-y-2 text-sm"><li>New colony (Prem Gali), near club field</li><li>+91-9934847738</li></ul></div><div><h4 class="font-bold text-white mb-3">Follow Us</h4><div class="flex space-x-4 justify-center md:justify-start"><span>FB</span><span>TW</span><span>IN</span></div></div></div><div class="border-t border-gray-700 pt-6 text-center text-sm"><p>&copy; 2024 Abhyas Coaching Center. All Rights Reserved.</p><p class="mt-1">Made by Kajal Thakur</p></div></div>`;
+                document.querySelector('#mobileMenu').innerHTML = [...document.querySelectorAll('.nav-link-desktop')].map(l => `<a href="${l.href}" class="nav-link block py-2 px-4 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700">${l.innerText}</a>`).join('');
+                document.getElementById('loginModal').innerHTML = `<div id="modalContent" class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-sm transform transition-transform duration-300 scale-95 overflow-hidden"><div class="relative bg-sky-600 h-24"><svg class="absolute bottom-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgb(248 250 252)" fill-opacity="1" d="M0,64L48,90.7C96,117,192,171,288,192C384,213,480,203,576,170.7C672,139,768,85,864,80C960,75,1056,117,1152,133.3C1248,149,1344,139,1392,133.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg><button id="closeModal" class="absolute top-2 right-3 text-white/70 hover:text-white text-3xl leading-none">&times;</button></div><div class="dark:hidden"><svg class="absolute bottom-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#1e293b" fill-opacity="1" d="M0,64L48,90.7C96,117,192,171,288,192C384,213,480,203,576,170.7C672,139,768,85,864,80C960,75,1056,117,1152,133.3C1248,149,1344,139,1392,133.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg></div><div class="p-8"><h2 class="text-2xl font-bold text-center mb-6 text-sky-600 dark:text-sky-400">Student Login</h2><form><div class="mb-4"><label class="block text-sm font-medium mb-1">Email</label><input type="email" class="w-full p-2 border rounded-lg" placeholder="you@example.com"></div><div class="mb-6"><label class="block text-sm font-medium mb-1">Password</label><input type="password" class="w-full p-2 border rounded-lg" placeholder="••••••••"></div><button type="submit" class="w-full bg-sky-600 text-white py-2 rounded-lg font-semibold hover:bg-sky-700 transition-colors">Log In</button></form></div></div>`;
+            };
+
+            const applyTranslations = (lang) => document.querySelectorAll('[data-translate]').forEach(el => el.innerHTML = translations[lang]?.[el.getAttribute('data-translate')] || el.innerHTML);
+            const handleNavigation = (hash) => {
+                const targetId = hash ? hash.substring(1) : 'home';
+                document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+                (document.getElementById(targetId) || document.getElementById('home')).classList.add('active');
+                window.scrollTo(0, 0);
+                revealOnScroll();
+            };
+
+            const applyTheme = (theme) => {
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.getElementById('sunIcon').classList.add('hidden');
+                    document.getElementById('moonIcon').classList.remove('hidden');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    document.getElementById('sunIcon').classList.remove('hidden');
+                    document.getElementById('moonIcon').classList.add('hidden');
+                }
+            };
+            document.getElementById('darkModeToggle').addEventListener('click', () => {
+                const theme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                localStorage.setItem('theme', theme);
+                applyTheme(theme);
+            });
+            
+            document.body.addEventListener('click', e => {
+                if (e.target.closest('.nav-link')) {
+                    e.preventDefault();
+                    const link = e.target.closest('.nav-link');
+                    const hash = new URL(link.href).hash;
+                    if (window.location.hash !== hash) {
+                        history.pushState(null, '', hash);
+                        handleNavigation(hash);
+                    }
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+                if (e.target.id === 'loginBtn') {
+                    const modal = document.getElementById('loginModal');
+                    modal.classList.remove('hidden');
+                    setTimeout(() => modal.querySelector('#modalContent').classList.remove('scale-95'), 10);
+                }
+                if (e.target.id === 'closeModal' || e.target.id === 'loginModal') {
+                     const modal = document.getElementById('loginModal');
+                     modal.querySelector('#modalContent').classList.add('scale-95');
+                     setTimeout(() => modal.classList.add('hidden'), 300);
+                }
+            });
+            
+            document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+
+            window.addEventListener('popstate', () => handleNavigation(window.location.hash));
+            
+            const revealOnScroll = () => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+            };
+
+            // Initial Load
+            renderContent();
+            applyTranslations('en');
+            applyTheme(localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+            handleNavigation(window.location.hash);
+        });
+    </script>
+</body>
+</html>
+
+
